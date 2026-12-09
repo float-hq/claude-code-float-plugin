@@ -8,10 +8,12 @@
 # paths, `just mcp`, or a local home folder. Those belong in the server's own repository. This file is the one
 # exception: it has to name what it looks for.
 #
+# It also fails when the manifests disagree: .mcp.json and hooks/server.ts must name the same server (the hooks
+# cannot read .mcp.json), and marketplace.json must list plugin.json's version.
+#
 #   dev/check-shipped
 #
-# CI (.github/workflows/float-dev.yml) runs it on every pull request and push. The float-dev build is checked
-# separately by its own build: it names the dev server on purpose.
+# CI (.github/workflows/ci.yml) runs it on every pull request and push.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -35,4 +37,18 @@ if found=$(git ls-files -z -- . ':!dev/check-shipped' | xargs -0 grep -nIE "$pri
   echo "$found" >&2
   exit 1
 fi
-echo "Shipped files name no Float internals, and no file names Float's private repositories."
+mcp_url=$(sed -n 's/.*"url": "\([^"]*\)".*/\1/p' .mcp.json)
+hooks_url=$(sed -n "s/^export const MCP_URL = '\([^']*\)'.*/\1/p" hooks/server.ts)
+if [ "$mcp_url" != "$hooks_url" ]; then
+  echo "dev/check-shipped: .mcp.json names $mcp_url but hooks/server.ts names $hooks_url" >&2
+  exit 1
+fi
+version=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' .claude-plugin/plugin.json)
+for listed in $(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' .claude-plugin/marketplace.json); do
+  if [ "$listed" != "$version" ]; then
+    echo "dev/check-shipped: marketplace.json lists version $listed; plugin.json is $version" >&2
+    exit 1
+  fi
+done
+
+echo "Shipped files name no Float internals, no file names Float's private repositories, and the manifests agree."
