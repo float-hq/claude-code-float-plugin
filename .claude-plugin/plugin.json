@@ -1,0 +1,15 @@
+{
+  "name": "float-dev",
+  "description": "For Float developers: the float plugin against the dev server, mcp-dev.float.tech. Work with Float from Claude Code: how the platform fits together, CRM clients and meeting notes, tickets and cycles, trades, confirmations, workflows and platform data, through the Float MCP server, with links back into the Float web app.",
+  "version": "0.5.0",
+  "author": {
+    "name": "Float Technologies",
+    "email": "engineering@float.tech"
+  },
+  "homepage": "https://float.tech",
+  "repository": "https://github.com/float-hq/claude-code-float-plugin",
+  "privacyPolicyUrl": "https://float.tech/privacy",
+  "license": "MIT",
+  "network": { "hosts": ["mcp.float.tech"] },
+  "keywords": ["float", "crm", "trading", "confirmations", "mcp"]
+}
