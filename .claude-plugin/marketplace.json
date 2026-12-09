@@ -1,0 +1,38 @@
+{
+  "name": "float-plugins",
+  "owner": {
+    "name": "Float Technologies",
+    "email": "engineering@float.tech"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for the Float platform"
+  },
+  "plugins": [
+    {
+      "name": "float",
+      "source": "./",
+      "description": "Work with Float from Claude Code: CRM clients and meeting notes, tickets and cycles, trades, confirmations, workflows and platform data, through the Float MCP server.",
+      "version": "0.5.0",
+      "author": {
+        "name": "Float Technologies"
+      },
+      "keywords": ["float", "crm", "trading", "confirmations", "mcp"],
+      "category": "productivity"
+    },
+    {
+      "name": "float-dev",
+      "source": {
+        "source": "github",
+        "repo": "float-hq/claude-code-float-plugin",
+        "ref": "float-dev-dist"
+      },
+      "description": "For Float developers: the float plugin against the dev server, mcp-dev.float.tech. Enable it instead of float, not beside it.",
+      "version": "0.5.0",
+      "author": {
+        "name": "Float Technologies"
+      },
+      "keywords": ["float", "dev"],
+      "category": "development"
+    }
+  ]
+}

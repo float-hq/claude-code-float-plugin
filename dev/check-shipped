@@ -1,0 +1,38 @@
+#!/bin/sh
+# Fails when a file the plugin ships to clients names Float's internals: source repositories and their paths, dev or
+# local servers, developer commands, or a local home folder. Clients' Claude loads the skills and commands as they
+# are and can repeat them, so dev and local servers stay in the developer-facing files (CLAUDE.md, docs/, dev/,
+# tests/).
+#
+# The repository is public, so it also fails when any tracked file names Float's private repositories or their
+# paths, `just mcp`, or a local home folder. Those belong in the server's own repository. This file is the one
+# exception: it has to name what it looks for.
+#
+#   dev/check-shipped
+#
+# CI (.github/workflows/float-dev.yml) runs it on every pull request and push. The float-dev build is checked
+# separately by its own build: it names the dev server on purpose.
+set -eu
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+
+# What ships: the manifest, the MCP server config, the README, and everything the plugin loads.
+shipped=".claude-plugin/plugin.json .mcp.json README.md commands hooks scripts skills"
+
+pattern='float-services|float-apps|float_(ai|api|api_trading|core|mcp|server|server_core)\b|apps/float-app'
+pattern="$pattern|localhost|127\.0\.0\.1|mcp-dev\.|app-dev\.|just mcp|^\.env\b|[^A-Za-z_\$]\.env\b|/Users/|Auth0"
+
+if found=$(grep -rnIE "$pattern" $shipped); then
+  echo "dev/check-shipped: shipped files name Float internals; keep these in developer-facing files:" >&2
+  echo "$found" >&2
+  exit 1
+fi
+
+private='float-services|float-apps|float_(ai|api|api_trading|core|mcp|server|server_core)\b|apps/float-app|just mcp|/Users/'
+if found=$(git ls-files -z -- . ':!dev/check-shipped' | xargs -0 grep -nIE "$private" --); then
+  echo "dev/check-shipped: this public repo names Float's private repositories; keep those in the server's repo:" >&2
+  echo "$found" >&2
+  exit 1
+fi
+echo "Shipped files name no Float internals, and no file names Float's private repositories."

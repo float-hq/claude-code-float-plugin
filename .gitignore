@@ -1,0 +1,4 @@
+.DS_Store
+evals/results/
+.claude-plugin/types/
+build/

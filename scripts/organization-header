@@ -1,0 +1,10 @@
+#!/bin/sh
+# headersHelper for the Float MCP server: prints the X-Float-Organization header from FLOAT_ORGANIZATION_ID, which the
+# plugin's hooks set for this session (hooks/register.ts). Claude Code runs it on every connect and reconnect. Unset,
+# it sends no header and the server falls back to the organization selected in the Float web app.
+id=$(printf '%s' "${FLOAT_ORGANIZATION_ID:-}" | tr -cd 'A-Za-z0-9_-')
+if [ -n "$id" ]; then
+  printf '{"X-Float-Organization":"%s"}\n' "$id"
+else
+  printf '{}\n'
+fi
