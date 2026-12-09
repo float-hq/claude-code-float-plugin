@@ -28,7 +28,6 @@ hooks/register.ts                 hooks module: the session's organization, /flo
 hooks/server.ts                   the server's and its web app's URLs for the hooks, which cannot read .mcp.json
 tests/                            `claude plugin test .` for the hooks module
 docs/development.md               trying changes, the dev launcher, checks (developer-facing)
-docs/directory-submission.md      checklist for listing the plugin in Anthropic's plugin directory
 ```
 
 The `platform` skill is the shared background — how documents, libraries, confirmations, trades, workflows, tickets,
