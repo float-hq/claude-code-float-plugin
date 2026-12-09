@@ -30,68 +30,51 @@ Sources: [submit](https://claude.com/docs/plugins/submit.md),
 ## The public repo
 
 The directory needs a GitHub repo that is public before it publishes; it can be private while the portal validates
-and scans it. This repo will be made public, and its plugin folder is the repo root, so everything here is published
-and scanned. Making a repo public publishes its whole history, every branch, and every pull request with its
-description and comments.
+and scans it.
 
-- [x] Decided: this repo goes public
+This repo started fresh: the earlier repository, whose history and pull requests named a real firm and Float's
+private repositories, was renamed `claude-code-float-plugin-internal` and kept internal. This one took the original
+name and began with a single commit, so nothing from that history is here.
 
-### What would be published that should not be
-
-No secrets were found in any revision. These would be published:
-
-- [ ] A real firm's name, in the tests of six commits before `f6c82fc` replaced it with Alta Capital
-- [ ] Pull request descriptions that link the server's pull requests and name its source paths and developer
-      commands
-- [x] `CLAUDE.md`, `docs/`, `dev/`: the server's script and source paths and Sterling's prompt paths moved to the
-      server's `float-mcp` skill (`references/claude-code-plugin.md`), with the MCP gaps list. `dev/check-shipped`
-      now fails when any tracked file names them. The dev server URLs stay public, with `float-dev`
-- [x] `marketplace.json` lists `float-dev` (the dev server's URL): it stays public
-- [ ] Stale feature branches on `origin`
-
-The first two cannot be fixed in place: rewriting history leaves the old commits reachable from the pull requests.
-Publish fresh history instead: rename this repo (e.g. `claude-code-float-plugin-internal`, kept internal or
-archived), create a new public repo with the original name so `marketplace.json`'s `github` source still resolves,
-and push the cleaned tree as its first commit.
-
-- [ ] Rename this repo and create the public one with the original name
-- [ ] Push the cleaned tree as one commit; let CI rebuild `float-dev-dist`
+- [x] Fresh repo under the original name, first commit checked by `dev/check-shipped` and the directory validator
+- [x] `CLAUDE.md`, `docs/` and `dev/` name no paths from Float's private repositories; `dev/check-shipped` fails
+      when any tracked file does
+- [x] The `float-dev` plugin (the dev server) removed from the marketplace, CI and `dev/`
+- [ ] Make the repo public: `gh repo edit float-hq/claude-code-float-plugin --visibility public
+      --accept-visibility-change-consequences`
 - [ ] Check the README's install line works from a machine signed out of GitHub
+- [ ] Archive `claude-code-float-plugin-internal` once nobody needs its history
 
 ### Only Float merges
 
 On a public repo, only people with write access can push or merge; everyone else can only fork and open a pull
 request. So the work is in who has write access and what a merge requires.
 
-- [ ] Give write access through a Float team, not individual collaborators; keep admin to a few people
+- [x] `float-engineering-all` has write access; admins come from the organization
 - [x] `.github/CODEOWNERS`: `* @float-hq/float-engineering-all`
-- [ ] Give `float-engineering-all` write access to the repo (CODEOWNERS only works for a team that has it)
-- [ ] Ruleset on `main` (one exists, blocking deletion and force-push): also require a pull request, one approval,
-      code-owner review, approvals dismissed on new commits, conversations resolved, and the `build` check passing;
-      no bypass actors
-- [ ] Ruleset on `float-dev-dist`: block deletion and force-push (CI pushes it with plain pushes)
-- [ ] Merge settings: squash only, delete branches on merge
+- [x] Ruleset `main`: pull request with one code-owner approval, approvals dismissed on new commits, conversations
+      resolved, the `build` check passing, squash only; no deletion or force-push; no bypass actors
+- [x] Merge settings: squash only, delete branches on merge; wiki and forking off
 
 ### CI on a public repo
 
 Anyone can open a pull request from a fork, and its workflows run on GitHub's runners.
 
-- [ ] Actions → Fork pull request workflows: require approval for all outside collaborators
-- [x] Split `float-dev.yml`: `build` checks and builds with `contents: read` on every pull request; only `publish`,
-      on `main`, gets `contents: write`. Never use `pull_request_target`
-- [x] Pin actions to commit SHAs (`actions/checkout@<sha> # v4`)
-- [ ] Actions → General: allow only GitHub-owned and verified actions, and require SHA pinning
-- [x] Dependabot for the `github-actions` ecosystem, to keep the pins current (`.github/dependabot.yml`)
+- [ ] Actions → Fork pull request workflows: require approval for all outside collaborators (GitHub allows it only
+      once the repo is public)
+- [x] `ci.yml`: `build` runs with `contents: read` and no persisted credentials. Never use `pull_request_target`
+- [x] Actions pinned to commit SHAs, kept current by Dependabot (`.github/dependabot.yml`)
+- [x] Only GitHub-owned and verified actions allowed, SHA pinning required
 - [x] Default workflow token is read-only, and workflows cannot approve pull requests
 - [x] No repository secrets: CI uses only `GITHUB_TOKEN`
 
-### Security features (free on public repos)
+### Security features
 
-- [ ] Secret scanning with push protection
-- [ ] Dependabot alerts
+- [x] Secret scanning with push protection
+- [x] Dependabot alerts
 - [x] `SECURITY.md`: report privately through the Security tab
-- [ ] Turn on private vulnerability reporting, which `SECURITY.md` points to
-- [ ] Turn off the wiki; decide whether issues are open to the public (or point them at Float support)
+- [ ] Turn on private vulnerability reporting, which `SECURITY.md` points to (public repos only)
+- [ ] Decide whether issues are open to the public (or point them at Float support)
 
 ## Accounts and the submission
 

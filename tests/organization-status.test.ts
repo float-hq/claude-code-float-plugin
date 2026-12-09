@@ -336,11 +336,11 @@ test('FLOAT_MCP_URL and FLOAT_APP_URL set at launch are kept', async ($, on) => 
 test("another plugin's switch command is left to it", async ($, on) => {
   const clock = mock.clock(on)
   world(on)
-  on('command.run', { command: 'float-dev:switch' }, () => ({ text: 'the other plugin' }))
+  on('command.run', { command: 'float-staging:switch' }, () => ({ text: 'the other plugin' }))
   await $.session.start(START)
   await clock.settle()
 
-  const { text } = await $.command.run({ ...TYPED, command: 'float-dev:switch', args: 'alta' })
+  const { text } = await $.command.run({ ...TYPED, command: 'float-staging:switch', args: 'alta' })
 
   expect(text).toBe('the other plugin')
 })

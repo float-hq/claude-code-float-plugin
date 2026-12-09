@@ -19,8 +19,8 @@ import { APP_URL, MCP_URL } from './server'
 // The footer is set again whenever a window attaches and at every turn: a desktop app that was not listening when it
 // was first set would otherwise never show it.
 //
-// The same module runs as the `float` plugin (production) and the `float-dev` plugin (dev/build-float-dev, the dev
-// server), so the server and the switch command are named from the plugin's own name, never spelled out.
+// The server and the switch command are named from the plugin's own name, never spelled out, so a copy of the plugin
+// under another name still finds its own.
 
 // The Float MCP server as /mcp lists it: the `float` key in .mcp.json, served by this plugin.
 const server = ($: EngineInterface): string => `plugin:${$.plugin.name}:float`

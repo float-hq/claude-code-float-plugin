@@ -29,22 +29,6 @@ dev/claude-float http://localhost:8082/mcp                 # a local server, sta
 dev/claude-float http://localhost:8082/mcp --resume        # anything after the URL goes to claude
 ```
 
-## float-dev: the dev server, in the desktop app too
-
-The marketplace also lists `float-dev`: the same skills, commands and hooks, connected to
-`https://mcp-dev.float.tech/mcp`. It needs no checkout and no launcher, so it works in the Claude desktop app, which
-signs in to it separately from `float`. Its commands are `/float-dev:switch` and so on, and links go to
-`https://app-dev.float.tech`.
-
-```bash
-/plugin install float-dev@float-plugins
-```
-
-Enable `float` or `float-dev` in a session, not both: they register the same tools and skills. Nothing of it is
-committed to `main`: CI (`.github/workflows/float-dev.yml`) builds it with `dev/build-float-dev` on every push to `main`
-and publishes it to the `float-dev-dist` branch, which the marketplace installs it from. To build it locally:
-`dev/build-float-dev build/float-dev`.
-
 ## Checks
 
 ```bash
@@ -52,5 +36,4 @@ claude plugin validate .
 claude plugin test .
 npx tsc -p .
 dev/check-shipped
-dev/build-float-dev build/float-dev
 ```
