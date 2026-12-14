@@ -141,7 +141,7 @@ app (paths are relative to the app base URL — see `app-links.md`).
 - **Email message** — mail received or sent through Float (subject, from, to, body, attachments). A **recap** is a
   trade recap email from a dealer; it starts a RECAP workflow, Sterling structures the trade from it, and the
   structure is booked from there. See `confirmations.md`.
-- Read: `get_resource("EMAIL_MESSAGE", id)`, `query_resources("EMAIL_MESSAGE")`. Sending is app-only.
+- Read: `get_resources("EMAIL_MESSAGE", [id])`, `query_resources("EMAIL_MESSAGE")`. Sending is app-only.
 - App: `/mail/{id}`, `/inbox/recaps`.
 
 ## People and groups

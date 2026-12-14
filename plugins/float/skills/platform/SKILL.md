@@ -71,4 +71,4 @@ Say so plainly and give the app link instead — never try to approximate it wit
 | Post a comment on a document, trade or match; resolve, edit or @mention in any comment | The object's page (documents: `/documents/{id}/comments`). Commenting on a ticket works: `add_ticket_comment`. Reading comments works: `get_confirmation_review`, `get_ticket`, or `query_resources("COMMENT")` filtered on `resource.id`. |
 | Raise an issue *on* a document, trade match or task (so it shows on that object) | The document's Issues tab, `/documents/{id}/issues`. `create_ticket` can raise the issue, but cannot attach it to the object — put the object's name and link in the description and tell the user. |
 | Contacts, opportunities, meetings | `/crm/clients/{organizationId}/{contacts\|opportunities\|meetings}` |
-| Send or reply to email | `/mail/{id}`. Reading an email works: `get_resource("EMAIL_MESSAGE", id)`. |
+| Send or reply to email | `/mail/{id}`. Reading an email works: `get_resources("EMAIL_MESSAGE", [id])`. |
