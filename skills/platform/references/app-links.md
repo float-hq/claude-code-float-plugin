@@ -2,8 +2,8 @@
 
 ## Base URL
 
-Work it out once per session, with Bash: `printenv FLOAT_APP_URL`. The plugin sets it to the web app that matches
-the Float server it connects to. Use it without a trailing slash; unset, use `https://app.float.tech`.
+Links start with `https://app.float.tech`. When `FLOAT_APP_URL` is set (check once per session, with Bash:
+`printenv FLOAT_APP_URL`), use it instead, without a trailing slash.
 
 Build links only from ids that came back in tool results, and only with the patterns below. Never guess an id or a
 path. Write them as Markdown links on the object's name: `[Alta Capital intro call](https://…/documents/abc123)`.
