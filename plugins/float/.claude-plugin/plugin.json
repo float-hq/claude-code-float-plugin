@@ -10,6 +10,5 @@
   "repository": "https://github.com/float-hq/claude-code-float-plugin",
   "privacyPolicyUrl": "https://float.tech/privacy",
   "license": "MIT",
-  "network": { "hosts": ["mcp.float.tech"] },
   "keywords": ["float", "crm", "trading", "confirmations", "mcp"]
 }
