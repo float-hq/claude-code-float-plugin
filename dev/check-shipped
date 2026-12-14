@@ -1,14 +1,16 @@
 #!/bin/sh
-# Fails when a file the plugin ships to clients names Float's internals: source repositories and their paths, dev or
-# local servers, developer commands, or a local home folder. Clients' Claude loads the skills and commands as they
-# are and can repeat them, so dev and local servers stay in the developer-facing files (CLAUDE.md, docs/, dev/,
-# tests/).
+# Fails when a file the plugin ships to clients (plugins/float) names Float's internals: source repositories and their
+# paths, dev or local servers, developer commands, or a local home folder. Clients' Claude loads the skills and
+# commands as they are and can repeat them, so dev and local servers stay in the developer-facing files (docs/, dev/).
+#
+# It also fails when plugins/float holds a file the plugin directory refuses from an unverified organization: anything
+# but Markdown, JSON, a PNG and the LICENSE, or a file that starts with #!. Scripts and tooling stay outside it.
 #
 # The repository is public, so it also fails when any tracked file names Float's private repositories or their
 # paths, `just mcp`, or a local home folder. Those belong in the server's own repository. This file is the one
 # exception: it has to name what it looks for.
 #
-# It also fails when the manifests disagree: marketplace.json must list plugin.json's version.
+# And it fails when the manifests disagree: marketplace.json must list plugin.json's version.
 #
 #   dev/check-shipped
 #
@@ -18,8 +20,8 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
-# What ships: the manifest, the MCP server config, the README, and everything the plugin loads.
-shipped=".claude-plugin/plugin.json .mcp.json README.md commands skills"
+# What ships: the plugin's folder, which is what the plugin directory is given.
+shipped="plugins/float"
 
 pattern='float-services|float-apps|float_(ai|api|api_trading|core|mcp|server|server_core)\b|apps/float-app'
 pattern="$pattern|localhost|127\.0\.0\.1|mcp-dev\.|app-dev\.|just mcp|^\.env\b|[^A-Za-z_\$]\.env\b|/Users/|Auth0"
@@ -30,13 +32,24 @@ if found=$(grep -rnIE "$pattern" $shipped); then
   exit 1
 fi
 
+if found=$(git ls-files -- plugins/float | grep -vE '\.(md|json|png)$|^plugins/float/LICENSE$'); then
+  echo "dev/check-shipped: the plugin directory refuses these files in plugins/float; keep tooling outside it:" >&2
+  echo "$found" >&2
+  exit 1
+fi
+if found=$(git ls-files -z -- plugins/float | xargs -0 grep -lI '^#!' --); then
+  echo "dev/check-shipped: the plugin directory refuses files that start with #! in plugins/float:" >&2
+  echo "$found" >&2
+  exit 1
+fi
+
 private='float-services|float-apps|float_(ai|api|api_trading|core|mcp|server|server_core)\b|apps/float-app|just mcp|/Users/'
 if found=$(git ls-files -z -- . ':!dev/check-shipped' | xargs -0 grep -nIE "$private" --); then
   echo "dev/check-shipped: this public repo names Float's private repositories; keep those in the server's repo:" >&2
   echo "$found" >&2
   exit 1
 fi
-version=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' .claude-plugin/plugin.json)
+version=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' plugins/float/.claude-plugin/plugin.json)
 for listed in $(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' .claude-plugin/marketplace.json); do
   if [ "$listed" != "$version" ]; then
     echo "dev/check-shipped: marketplace.json lists version $listed; plugin.json is $version" >&2

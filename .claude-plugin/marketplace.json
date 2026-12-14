@@ -10,9 +10,9 @@
   "plugins": [
     {
       "name": "float",
-      "source": "./",
+      "source": "./plugins/float",
       "description": "Work with Float from Claude Code: CRM clients and meeting notes, tickets and cycles, trades, confirmations, workflows and platform data, through the Float MCP server.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "author": {
         "name": "Float Technologies"
       },

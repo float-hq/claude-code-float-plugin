@@ -20,7 +20,7 @@ case $url in
     ;;
 esac
 
-root=$(cd "$(dirname "$0")/.." && pwd)
+root=$(cd "$(dirname "$0")/../plugins/float" && pwd)
 copy=$(mktemp -d "${TMPDIR:-/tmp}/float-plugin.XXXXXX")
 sync() {
   rsync -a --delete --exclude .git --exclude .mcp.json --exclude build "$root/" "$copy/"
