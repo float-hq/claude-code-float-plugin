@@ -28,7 +28,7 @@ When the organization has a procedure for a report, reconciliation or check (the
    (`organization.id`, `assignedTo.id`).
 3. `query_resources(resource_type, filter, sort, columns, max_results, page)` — e.g.
    `{"field": "status", "type": "EQUAL", "value": "OPEN"}` or an `AND`/`OR` operator over selectors.
-4. `get_resource(resource_type, resource_id)` — one record in full.
+4. `get_resources(resource_type, resource_ids)` — records in full by id; pass every id you need in one call.
 
 ## Which dataset or resource type
 
