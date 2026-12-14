@@ -2,8 +2,7 @@
   "mcpServers": {
     "float": {
       "type": "http",
-      "url": "https://mcp.float.tech/mcp",
-      "headersHelper": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/organization-header\""
+      "url": "https://mcp.float.tech/mcp"
     }
   }
 }

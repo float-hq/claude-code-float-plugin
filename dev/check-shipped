@@ -8,8 +8,7 @@
 # paths, `just mcp`, or a local home folder. Those belong in the server's own repository. This file is the one
 # exception: it has to name what it looks for.
 #
-# It also fails when the manifests disagree: .mcp.json and hooks/server.ts must name the same server (the hooks
-# cannot read .mcp.json), and marketplace.json must list plugin.json's version.
+# It also fails when the manifests disagree: marketplace.json must list plugin.json's version.
 #
 #   dev/check-shipped
 #
@@ -20,7 +19,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
 # What ships: the manifest, the MCP server config, the README, and everything the plugin loads.
-shipped=".claude-plugin/plugin.json .mcp.json README.md commands hooks scripts skills"
+shipped=".claude-plugin/plugin.json .mcp.json README.md commands skills"
 
 pattern='float-services|float-apps|float_(ai|api|api_trading|core|mcp|server|server_core)\b|apps/float-app'
 pattern="$pattern|localhost|127\.0\.0\.1|mcp-dev\.|app-dev\.|just mcp|^\.env\b|[^A-Za-z_\$]\.env\b|/Users/|Auth0"
@@ -35,12 +34,6 @@ private='float-services|float-apps|float_(ai|api|api_trading|core|mcp|server|ser
 if found=$(git ls-files -z -- . ':!dev/check-shipped' | xargs -0 grep -nIE "$private" --); then
   echo "dev/check-shipped: this public repo names Float's private repositories; keep those in the server's repo:" >&2
   echo "$found" >&2
-  exit 1
-fi
-mcp_url=$(sed -n 's/.*"url": "\([^"]*\)".*/\1/p' .mcp.json)
-hooks_url=$(sed -n "s/^export const MCP_URL = '\([^']*\)'.*/\1/p" hooks/server.ts)
-if [ "$mcp_url" != "$hooks_url" ]; then
-  echo "dev/check-shipped: .mcp.json names $mcp_url but hooks/server.ts names $hooks_url" >&2
   exit 1
 fi
 version=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' .claude-plugin/plugin.json)

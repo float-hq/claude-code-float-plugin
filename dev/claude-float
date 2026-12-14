@@ -7,7 +7,7 @@
 # The shipped .mcp.json names production literally: the Claude desktop app reads that file as it is, and a
 # ${VARIABLE} there makes its sign-in fail. This runs a copy of the plugin whose .mcp.json points at the server given,
 # kept in step with the checkout every second while Claude Code runs, so edits show on /reload-plugins. (A copy, not
-# links: Claude Code does not load a plugin's commands or hooks through a symlink that leaves its folder.) Arguments
+# links: Claude Code does not load a plugin's commands through a symlink that leaves its folder.) Arguments
 # after the URL go to claude.
 set -eu
 
@@ -23,15 +23,14 @@ esac
 root=$(cd "$(dirname "$0")/.." && pwd)
 copy=$(mktemp -d "${TMPDIR:-/tmp}/float-plugin.XXXXXX")
 sync() {
-  rsync -a --delete --exclude .git --exclude .mcp.json --exclude build --exclude .claude-plugin/types "$root/" "$copy/"
+  rsync -a --delete --exclude .git --exclude .mcp.json --exclude build "$root/" "$copy/"
 }
 sync
 escaped=$(printf '%s' "$url" | sed 's/[\\&|]/\\&/g')
 sed "s|\"url\": \"[^\"]*\"|\"url\": \"$escaped\"|" "$root/.mcp.json" >"$copy/.mcp.json"
 
-# The hooks keep these over the plugin's own: the server in use, and the web app the skills link into. Dev and local
-# servers run against dev data, so their links go to the dev web app; set FLOAT_APP_URL at launch to override.
-export FLOAT_MCP_URL="$url"
+# The skills link into FLOAT_APP_URL when set, else the production web app. Dev and local servers run against dev
+# data, so their links go to the dev web app; set FLOAT_APP_URL at launch to override.
 case $url in
   https://mcp.float.tech/*) ;;
   *) export FLOAT_APP_URL="${FLOAT_APP_URL:-https://app-dev.float.tech}" ;;

@@ -33,7 +33,5 @@ dev/claude-float http://localhost:8082/mcp --resume        # anything after the 
 
 ```bash
 claude plugin validate .
-claude plugin test .
-npx tsc -p .
 dev/check-shipped
 ```
