@@ -69,7 +69,8 @@ app (paths are relative to the app base URL — see `app-links.md`).
     glossaries and policies; agents follow it before creating records (the `knowledge-base` skill).
     `browse_knowledge_base` shows it as a tree; `create_knowledge_folder` adds folders.
   - Each CRM client can have its own library (its Documents tab), created the first time something is saved to it.
-  - Teams create other libraries (research, meeting notes, …).
+  - Teams create other libraries (research, meeting notes, reports, …) with `create_document_library(name, description)`;
+    a library that already has that name is reused.
 - **Folder** — organizes documents inside one library; folders nest. `query_resources("DOCUMENT_FOLDER")`.
 - Read: `list_document_libraries`, `list_library_documents(library=… | client=…)`.
 - App: `/documents/libraries/{libraryId}`, a folder `?folder={folderId}`; the confirmation lists

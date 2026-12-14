@@ -29,6 +29,7 @@ simply a document in that library, tagged to the client and to any of the client
 | `search_clients(name)` | Find the client: name, short code, relationship type and health, ids. |
 | `list_document_libraries()` | Every library you can see, including client libraries (named after the client). |
 | `list_library_documents(client=… \| library=…)` | What is already in a library, newest first. |
+| `create_document_library(name, description)` | Create a library that isn't a client's own, such as one for reports. **Writes to Float.** |
 | `read_document(document_id)` | Read a document's content. |
 | `create_document(title, content, document_type, client=… \| library=…, meeting_type, contacts, folder)` | Save a Markdown document. **Writes to Float.** |
 | `update_document(document_id, title, content)` | Rename a note or meeting note, replace its content, or both. **Writes to Float.** |
